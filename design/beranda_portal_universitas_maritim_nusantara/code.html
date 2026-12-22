@@ -1,0 +1,779 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Universitas Maritim Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sea-teal': '#0F766E',
+        'dark-teal': '#0B3B37',
+        'coral': '#F97316',
+        'on-coral': '#0B2422',
+        'coral-soft': '#FFEDE6',
+        'on-coral-soft': '#783200',
+        'sea-soft': '#E0F2F0',
+        'on-sea-soft': '#003733',
+        'success': '#0D9488',
+        'on-success': '#1D1D1D',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#134E4A',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0F766E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CCFBF1',
+        'light-on-primary-container': '#0B3B37',
+        'light-secondary': '#115E59',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2F0',
+        'light-on-secondary-container': '#0B3B37',
+        'light-tertiary': '#C2410C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#783200',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F3FAFD',
+        'light-on-background': '#0B3B37',
+        'light-surface': '#F3FAFD',
+        'light-surface-dim': '#E2EEF4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF6FA',
+        'light-surface-container': '#E4F0F5',
+        'light-surface-container-high': '#DCEAF0',
+        'light-surface-container-highest': '#D2E3EB',
+        'light-on-surface': '#0B3B37',
+        'light-on-surface-variant': '#3B5956',
+        'light-outline': '#64827F',
+        'light-outline-variant': '#C7DCE3',
+        'light-inverse-surface': '#0B3B37',
+        'light-inverse-on-surface': '#F3FAFD',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Floating Capsule Navbar -->
+  <header class="sticky top-4 z-50 px-gutter-lg">
+    <nav aria-label="Navigasi Utama" class="max-w-7xl mx-auto bg-light-surface-container-lowest/95 rounded-full px-gutter-lg py-3 shadow-md border border-light-outline-variant/70 flex items-center justify-between gap-gutter-md">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-10 h-10 rounded-full bg-sea-teal text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sailing</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-dark-teal leading-tight" data-design-text-token="title-md">Universitas Maritim Nusantara</span>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Portal Akademik &amp; Kepelautan</span>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-1 bg-light-surface-container-low rounded-full p-1">
+        <a href="../beranda/Beranda.html" aria-current="page" class="px-gutter-md py-2 rounded-full bg-sea-teal text-light-on-primary font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Beranda</a>
+        <a href="../berita/Berita.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-dark-teal hover:bg-sea-soft/70 font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Berita</a>
+        <a href="../pelatihan-bahari/PelatihanBahari.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-dark-teal hover:bg-sea-soft/70 font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Pelatihan Bahari</a>
+        <a href="../jadwal-kapal-latih/JadwalKapalLatih.html" class="px-gutter-md py-2 rounded-full text-light-on-surface-variant hover:text-dark-teal hover:bg-sea-soft/70 font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Jadwal Kapal Latih</a>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../login-admin/LoginAdmin.html" class="px-gutter-md py-2 rounded-full text-light-primary hover:bg-sea-soft font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Login Admin</a>
+        <!-- COMPONENT: button-primary -->
+        <a href="../pelatihan-bahari/PelatihanBahari.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-coral text-on-coral font-label shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+          <span class="text-label-lg" data-design-text-token="label-lg">Daftar Taruna</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Split Two Columns with Slide Indicators & Stats Badges -->
+    <section class="pt-10 pb-12 px-gutter-lg">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Column: Copy, CTA, Stats Badges -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <!-- COMPONENT: badge-status -->
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-coral-soft text-on-coral-soft font-label">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">waves</span>
+                <span class="text-label-sm font-label" data-design-text-token="label-sm">Penerimaan Taruna 2027 Dibuka</span>
+              </span>
+            </div>
+
+            <div id="hero-slide-copy" class="flex flex-col gap-gutter-md">
+              <h1 id="hero-title" class="font-display text-display-lg text-dark-teal text-balance" data-design-text-token="display-lg">
+                Menavigasi Masa Depan Maritim Indonesia
+              </h1>
+              <p id="hero-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+                Pendidikan vokasi dan sarjana pelayaran berstandar internasional STCW, dilengkapi armada kapal latih modern dan simulator navigasi laut terkini.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="../pelatihan-bahari/PelatihanBahari.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-coral text-on-coral font-label shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+                <span class="text-label-lg" data-design-text-token="label-lg">Jelajahi Pelatihan Bahari</span>
+              </a>
+
+              <!-- COMPONENT: button-tertiary -->
+              <a href="../jadwal-kapal-latih/JadwalKapalLatih.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label hover:bg-sea-soft transition-colors duration-state-change">
+                <span class="text-label-lg" data-design-text-token="label-lg">Cek Jadwal Kapal Latih</span>
+              </a>
+            </div>
+
+            <!-- Stats in Small Badge Row -->
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+              <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm">
+                <span class="material-symbols-outlined text-[18px] text-sea-teal" aria-hidden="true">school</span>
+                <span class="font-mono text-mono-md text-dark-teal tabular-nums" data-design-text-token="mono-md">4.850+</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Taruna Aktif</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm">
+                <span class="material-symbols-outlined text-[18px] text-sea-teal" aria-hidden="true">directions_boat</span>
+                <span class="font-mono text-mono-md text-dark-teal tabular-nums" data-design-text-token="mono-md">4 Kapal</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Armada Latih</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm">
+                <span class="material-symbols-outlined text-[18px] text-sea-teal" aria-hidden="true">verified</span>
+                <span class="font-mono text-mono-md text-dark-teal tabular-nums" data-design-text-token="mono-md">96%</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Serapan Pelayaran</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Ship Photo in Rounded Frame -->
+          <div class="lg:col-span-6">
+            <div class="relative bg-light-surface-container-lowest p-3 rounded-2xl shadow-lg border border-light-outline-variant/60">
+              <img id="hero-image" src="images/image_1.png" alt="Kapal Latih Universitas Maritim Nusantara berlayar di perairan biru Nusantara" class="w-full h-[380px] object-cover rounded-xl">
+              <div class="absolute bottom-7 left-7 right-7 bg-light-surface-container-lowest/95 rounded-xl px-gutter-md py-3 shadow-md border border-light-outline-variant/60 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded-full bg-sea-soft text-on-sea-soft flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">anchor</span>
+                  </span>
+                  <div>
+                    <p id="hero-caption-title" class="font-title text-title-md text-dark-teal" data-design-text-token="title-md">KM Latih Nusantara I</p>
+                    <p id="hero-caption-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pelayaran Praktik Laut Taruna Angkatan 2026</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-2 h-2 rounded-full bg-sea-teal" aria-hidden="true"></span>
+                  Berlayar
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Indicators Below Hero -->
+        <div class="mt-gutter-lg flex items-center justify-center gap-gutter-sm" role="group" aria-label="Navigasi Slide Hero">
+          <button type="button" data-slide="0" class="hero-dot h-2.5 w-8 rounded-full bg-coral transition-colors" aria-label="Slide 1"></button>
+          <button type="button" data-slide="1" class="hero-dot h-2.5 w-2.5 rounded-full bg-light-outline-variant hover:bg-sea-teal transition-colors" aria-label="Slide 2"></button>
+          <button type="button" data-slide="2" class="hero-dot h-2.5 w-2.5 rounded-full bg-light-outline-variant hover:bg-sea-teal transition-colors" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave Divider -->
+    <div class="w-full overflow-hidden leading-none text-light-surface-container-lowest -mb-px" aria-hidden="true">
+      <svg viewBox="0 0 1440 56" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 block">
+        <path d="M0 24C240 56 480 0 720 24C960 48 1200 8 1440 28V56H0V24Z" fill="currentColor"></path>
+      </svg>
+    </div>
+
+    <!-- Sambutan Pimpinan -->
+    <section class="bg-light-surface-container-lowest py-section px-gutter-lg">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="p-2.5 rounded-2xl bg-sea-soft shadow-sm">
+            <img src="images/image_2.png" alt="Prof. Dr. Ir. Hadi Kusuma, M.Mar., Rektor Universitas Maritim Nusantara" class="w-72 h-72 object-cover rounded-xl">
+          </div>
+        </div>
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-sea-soft text-on-sea-soft font-label text-label-sm" data-design-text-token="label-sm">Sambutan Rektor</span>
+          <h2 class="font-headline text-headline-lg text-dark-teal text-balance" data-design-text-token="headline-lg">
+            Mencetak Pelaut Andal &amp; Pemimpin Maritim Berintegritas
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            &#34;Sebagai negara kepulauan terbesar di dunia, Indonesia membutuhkan generasi muda yang tidak hanya terampil di atas dek dan ruang mesin, tetapi juga menguasai teknologi logistik laut berkelanjutan. Kami menghadirkan pembelajaran berbasis praktik langsung di atas kapal latih.&#34;
+          </p>
+          <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md border-t border-light-outline-variant/60">
+            <div>
+              <p class="font-title text-title-md text-dark-teal" data-design-text-token="title-md">Prof. Dr. Ir. Hadi Kusuma, M.Mar.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Rektor Universitas Maritim Nusantara</p>
+            </div>
+            <span class="font-label text-label-md text-light-primary inline-flex items-center gap-1" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+              Terakreditasi Unggul &amp; IMO White List
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave Divider -->
+    <div class="w-full overflow-hidden leading-none text-light-surface-container-lowest rotate-180 -mt-px" aria-hidden="true">
+      <svg viewBox="0 0 1440 56" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 block">
+        <path d="M0 24C240 56 480 0 720 24C960 48 1200 8 1440 28V56H0V24Z" fill="currentColor"></path>
+      </svg>
+    </div>
+
+    <!-- Berita & Pengumuman -->
+    <section class="py-section px-gutter-lg">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Berita Kampus (8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <div class="flex items-end justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-dark-teal" data-design-text-token="headline-md">Berita Kampus Terbaru</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kabar ekspedisi, riset kelautan, dan prestasi taruna Nusantara.</p>
+            </div>
+            <a href="../berita/Berita.html" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline shrink-0" data-design-text-token="label-lg">
+              Semua Berita
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <a href="../berita/Berita.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/60 flex flex-col gap-gutter-md hover:shadow-md hover:border-light-primary/50 transition-shadow duration-state-change">
+              <img src="images/image_3.png" alt="Taruna Universitas Maritim Nusantara di anjungan kapal" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">18 Des 2026 • Ekspedisi</span>
+                <h3 class="font-headline text-title-lg text-dark-teal group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Ekspedisi Kapal Latih Lintas Selat Makassar Rampung</h3>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sebanyak 120 taruna nautika menyelesaikan praktik navigasi astronomi dan radar selama 21 hari pelayaran.</p>
+            </a>
+
+            <!-- COMPONENT: card-interactive -->
+            <a href="../berita/Berita.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/60 flex flex-col gap-gutter-md hover:shadow-md hover:border-light-primary/50 transition-shadow duration-state-change">
+              <img src="images/image_4.png" alt="Laboratorium logistik pelabuhan pintar" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">14 Des 2026 • Inovasi</span>
+                <h3 class="font-headline text-title-lg text-dark-teal group-hover:text-light-primary transition-colors" data-design-text-token="title-lg">Peresmian Lab Logistik Pelabuhan Hijau</h3>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fasilitas simulasi bongkar muat peti kemas otomatis pertama di kawasan kampus maritim Indonesia.</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pengumuman (4 cols) -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-dark-teal" data-design-text-token="headline-md">Pengumuman</h2>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-2.5 rounded-full bg-coral text-on-coral font-label text-label-sm tabular-nums">
+              <span class="text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/60 flex flex-col divide-y divide-light-outline-variant/60">
+            <div class="pb-gutter-md flex flex-col gap-1">
+              <span class="inline-flex w-fit px-2.5 py-0.5 rounded-full bg-coral-soft text-on-coral-soft font-label text-label-sm" data-design-text-token="label-sm">Penting</span>
+              <h3 class="font-title text-title-md text-dark-teal mt-1" data-design-text-token="title-md">Pendaftaran Beasiswa Taruna Unggulan Gelombang I</h3>
+              <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">Batas: 15 Jan 2027</p>
+            </div>
+            <div class="py-gutter-md flex flex-col gap-1">
+              <span class="inline-flex w-fit px-2.5 py-0.5 rounded-full bg-sea-soft text-on-sea-soft font-label text-label-sm" data-design-text-token="label-sm">Akademik</span>
+              <h3 class="font-title text-title-md text-dark-teal mt-1" data-design-text-token="title-md">Jadwal Ujian Sertifikasi Kompetensi Kepelautan</h3>
+              <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">Mulai: 22 Jan 2027</p>
+            </div>
+            <div class="pt-gutter-md flex flex-col gap-1">
+              <span class="inline-flex w-fit px-2.5 py-0.5 rounded-full bg-sea-soft text-on-sea-soft font-label text-label-sm" data-design-text-token="label-sm">Kemahasiswaan</span>
+              <h3 class="font-title text-title-md text-dark-teal mt-1" data-design-text-token="title-md">Rekrutmen Kru Kapal Latih Semester Genap</h3>
+              <p class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">Batas: 02 Feb 2027</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pelatihan Bahari Unggulan (3 Kartu) -->
+    <section class="bg-light-surface-container-low py-section px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-lg text-dark-teal" data-design-text-token="headline-lg">Pelatihan Bahari Unggulan</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Program sertifikasi singkat bersertifikat internasional untuk taruna dan profesional maritim.</p>
+          </div>
+          <a href="../pelatihan-bahari/PelatihanBahari.html" class="inline-flex items-center gap-1.5 px-gutter-lg py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label hover:bg-sea-soft transition-colors text-label-lg" data-design-text-token="label-lg">
+            Lihat Semua Pelatihan
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="images/image_5.png" alt="Pelatihan Basic Safety Training di laut" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-1">
+                <span class="inline-flex w-fit px-3 py-1 rounded-full bg-coral-soft text-on-coral-soft font-label text-label-sm" data-design-text-token="label-sm">Keselamatan Laut</span>
+                <h3 class="font-headline text-title-lg text-dark-teal mt-1" data-design-text-token="title-lg">Basic Safety Training (BST)</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Durasi 14 Hari • Kuota 24 Peserta</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Teknik bertahan hidup di laut, pemadaman api kapal, dan pertolongan medis darurat.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant/50 flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Rp 2.800.000</span>
+              <a href="../pelatihan-bahari/PelatihanBahari.html" class="px-gutter-md py-2 rounded-full bg-coral text-on-coral font-label text-label-md hover:opacity-95" data-design-text-token="label-md">Daftar</a>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="images/image_6.png" alt="Simulator anjungan dan radar navigasi" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-1">
+                <span class="inline-flex w-fit px-3 py-1 rounded-full bg-sea-soft text-on-sea-soft font-label text-label-sm" data-design-text-token="label-sm">Navigasi</span>
+                <h3 class="font-headline text-title-lg text-dark-teal mt-1" data-design-text-token="title-lg">Navigasi Radar &amp; ECDIS</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Durasi 10 Hari • Kuota 16 Peserta</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pengoperasian peta laut elektronik, ARPA radar, dan olah gerak kapal di perairan sempit.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant/50 flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Rp 3.500.000</span>
+              <a href="../pelatihan-bahari/PelatihanBahari.html" class="px-gutter-md py-2 rounded-full bg-coral text-on-coral font-label text-label-md hover:opacity-95" data-design-text-token="label-md">Daftar</a>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm border border-light-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <img src="images/image_4.png" alt="Pelatihan manajemen logistik pelabuhan" class="w-full h-44 object-cover rounded-md">
+              <header class="flex flex-col gap-1">
+                <span class="inline-flex w-fit px-3 py-1 rounded-full bg-sea-soft text-on-sea-soft font-label text-label-sm" data-design-text-token="label-sm">Logistik Pelabuhan</span>
+                <h3 class="font-headline text-title-lg text-dark-teal mt-1" data-design-text-token="title-lg">Manajemen Terminal Peti Kemas</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Durasi 7 Hari • Kuota 30 Peserta</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Perencanaan bongkar muat kargo maritim, kepabeanan digital, dan efisiensi rantai pasok laut.</p>
+            </div>
+            <footer class="pt-gutter-md border-t border-light-outline-variant/50 flex items-center justify-between">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">Rp 2.400.000</span>
+              <a href="../pelatihan-bahari/PelatihanBahari.html" class="px-gutter-md py-2 rounded-full bg-coral text-on-coral font-label text-label-md hover:opacity-95" data-design-text-token="label-md">Daftar</a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jadwal Kapal Latih Terdekat (5 Baris Gaya Tiket Keberangkatan) -->
+    <section class="py-section px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-lg text-dark-teal" data-design-text-token="headline-lg">Jadwal Kapal Latih Terdekat</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Pantau keberangkatan praktik laut armada latih Universitas Maritim Nusantara.</p>
+          </div>
+          <a href="../jadwal-kapal-latih/JadwalKapalLatih.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+            Lihat Jadwal Lengkap
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Ticket Row 1 -->
+          <div class="relative bg-light-surface-container-lowest rounded-xl shadow-sm border border-light-outline-variant/70 grid grid-cols-1 md:grid-cols-12 items-stretch overflow-hidden">
+            <div class="md:col-span-8 px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-sea-soft text-sea-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_boat</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-dark-teal" data-design-text-token="title-md">KM Latih Nusantara I</p>
+                  <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">VOY-2026-12A</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm sm:min-w-[260px]">
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Tanjung Priok</span>
+                <span class="flex-1 border-b border-dashed border-light-outline-variant relative flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary bg-light-surface-container-lowest px-1" aria-hidden="true">directions_boat</span>
+                </span>
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Makassar</span>
+              </div>
+            </div>
+            <div class="md:col-span-4 px-gutter-lg py-gutter-md border-t-2 md:border-t-0 md:border-l-2 border-dashed border-light-outline-variant bg-light-surface-container-low/50 flex items-center justify-between gap-gutter-md relative">
+              <span class="hidden md:block absolute -top-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-b border-light-outline-variant/70" aria-hidden="true"></span>
+              <span class="hidden md:block absolute -bottom-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-t border-light-outline-variant/70" aria-hidden="true"></span>
+              <div>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Berangkat</p>
+                <p class="font-mono text-mono-md text-dark-teal tabular-nums" data-design-text-token="mono-md">24 Des 2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-sea-teal" aria-hidden="true"></span>
+                Siap Berlayar
+              </span>
+            </div>
+          </div>
+
+          <!-- Ticket Row 2 -->
+          <div class="relative bg-light-surface-container-lowest rounded-xl shadow-sm border border-light-outline-variant/70 grid grid-cols-1 md:grid-cols-12 items-stretch overflow-hidden">
+            <div class="md:col-span-8 px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-sea-soft text-sea-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_boat</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-dark-teal" data-design-text-token="title-md">KRI Samudra Muda</p>
+                  <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">VOY-2026-12B</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm sm:min-w-[260px]">
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Tanjung Perak</span>
+                <span class="flex-1 border-b border-dashed border-light-outline-variant relative flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary bg-light-surface-container-lowest px-1" aria-hidden="true">directions_boat</span>
+                </span>
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Benoa Bali</span>
+              </div>
+            </div>
+            <div class="md:col-span-4 px-gutter-lg py-gutter-md border-t-2 md:border-t-0 md:border-l-2 border-dashed border-light-outline-variant bg-light-surface-container-low/50 flex items-center justify-between gap-gutter-md relative">
+              <span class="hidden md:block absolute -top-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-b border-light-outline-variant/70" aria-hidden="true"></span>
+              <span class="hidden md:block absolute -bottom-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-t border-light-outline-variant/70" aria-hidden="true"></span>
+              <div>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Berangkat</p>
+                <p class="font-mono text-mono-md text-dark-teal tabular-nums" data-design-text-token="mono-md">28 Des 2026</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                Persiapan Awak
+              </span>
+            </div>
+          </div>
+
+          <!-- Ticket Row 3 -->
+          <div class="relative bg-light-surface-container-lowest rounded-xl shadow-sm border border-light-outline-variant/70 grid grid-cols-1 md:grid-cols-12 items-stretch overflow-hidden">
+            <div class="md:col-span-8 px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-sea-soft text-sea-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_boat</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-dark-teal" data-design-text-token="title-md">KM Bahari Jaya</p>
+                  <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">VOY-2027-01A</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm sm:min-w-[260px]">
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Tanjung Priok</span>
+                <span class="flex-1 border-b border-dashed border-light-outline-variant relative flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary bg-light-surface-container-lowest px-1" aria-hidden="true">directions_boat</span>
+                </span>
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Batam</span>
+              </div>
+            </div>
+            <div class="md:col-span-4 px-gutter-lg py-gutter-md border-t-2 md:border-t-0 md:border-l-2 border-dashed border-light-outline-variant bg-light-surface-container-low/50 flex items-center justify-between gap-gutter-md relative">
+              <span class="hidden md:block absolute -top-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-b border-light-outline-variant/70" aria-hidden="true"></span>
+              <span class="hidden md:block absolute -bottom-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-t border-light-outline-variant/70" aria-hidden="true"></span>
+              <div>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Berangkat</p>
+                <p class="font-mono text-mono-md text-dark-teal tabular-nums" data-design-text-token="mono-md">04 Jan 2027</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-sea-teal" aria-hidden="true"></span>
+                Siap Berlayar
+              </span>
+            </div>
+          </div>
+
+          <!-- Ticket Row 4 -->
+          <div class="relative bg-light-surface-container-lowest rounded-xl shadow-sm border border-light-outline-variant/70 grid grid-cols-1 md:grid-cols-12 items-stretch overflow-hidden">
+            <div class="md:col-span-8 px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-sea-soft text-sea-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_boat</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-dark-teal" data-design-text-token="title-md">KM Latih Nusantara II</p>
+                  <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">VOY-2027-01B</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm sm:min-w-[260px]">
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Makassar</span>
+                <span class="flex-1 border-b border-dashed border-light-outline-variant relative flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary bg-light-surface-container-lowest px-1" aria-hidden="true">directions_boat</span>
+                </span>
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Bitung</span>
+              </div>
+            </div>
+            <div class="md:col-span-4 px-gutter-lg py-gutter-md border-t-2 md:border-t-0 md:border-l-2 border-dashed border-light-outline-variant bg-light-surface-container-low/50 flex items-center justify-between gap-gutter-md relative">
+              <span class="hidden md:block absolute -top-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-b border-light-outline-variant/70" aria-hidden="true"></span>
+              <span class="hidden md:block absolute -bottom-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-t border-light-outline-variant/70" aria-hidden="true"></span>
+              <div>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Berangkat</p>
+                <p class="font-mono text-mono-md text-dark-teal tabular-nums" data-design-text-token="mono-md">09 Jan 2027</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span>
+                Ditunda Cuaca
+              </span>
+            </div>
+          </div>
+
+          <!-- Ticket Row 5 -->
+          <div class="relative bg-light-surface-container-lowest rounded-xl shadow-sm border border-light-outline-variant/70 grid grid-cols-1 md:grid-cols-12 items-stretch overflow-hidden">
+            <div class="md:col-span-8 px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 h-10 rounded-full bg-sea-soft text-sea-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_boat</span>
+                </span>
+                <div>
+                  <p class="font-title text-title-md text-dark-teal" data-design-text-token="title-md">KRI Samudra Muda</p>
+                  <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">VOY-2027-01C</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-sm sm:min-w-[260px]">
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Semarang</span>
+                <span class="flex-1 border-b border-dashed border-light-outline-variant relative flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary bg-light-surface-container-lowest px-1" aria-hidden="true">directions_boat</span>
+                </span>
+                <span class="font-body text-body-md text-dark-teal font-semibold shrink-0" data-design-text-token="body-md">Pontianak</span>
+              </div>
+            </div>
+            <div class="md:col-span-4 px-gutter-lg py-gutter-md border-t-2 md:border-t-0 md:border-l-2 border-dashed border-light-outline-variant bg-light-surface-container-low/50 flex items-center justify-between gap-gutter-md relative">
+              <span class="hidden md:block absolute -top-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-b border-light-outline-variant/70" aria-hidden="true"></span>
+              <span class="hidden md:block absolute -bottom-2.5 -left-2.5 w-5 h-5 rounded-full bg-light-surface border-t border-light-outline-variant/70" aria-hidden="true"></span>
+              <div>
+                <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Berangkat</p>
+                <p class="font-mono text-mono-md text-dark-teal tabular-nums" data-design-text-token="mono-md">15 Jan 2027</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                Persiapan Awak
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Studi & Fasilitas -->
+    <section class="bg-light-surface-container-lowest py-section px-gutter-lg">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Program Studi (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-dark-teal" data-design-text-token="headline-lg">Program Studi Unggulan</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Kurikulum terintegrasi sertifikasi pelaut ANT/ATT dan gelar sarjana.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="rounded-xl p-gutter-lg bg-light-surface border border-light-outline-variant/60 flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[28px] text-sea-teal" aria-hidden="true">explore</span>
+              <h3 class="font-headline text-title-lg text-dark-teal" data-design-text-token="title-lg">D4 Nautika Pelayaran</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Perwira dek, navigasi kapal niaga, dan manajemen muatan laut.</p>
+            </div>
+            <div class="rounded-xl p-gutter-lg bg-light-surface border border-light-outline-variant/60 flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[28px] text-sea-teal" aria-hidden="true">engineering</span>
+              <h3 class="font-headline text-title-lg text-dark-teal" data-design-text-token="title-lg">D4 Teknika Kapal</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sistem propulsi mesin kapal, kelistrikan maritim, dan perawatan.</p>
+            </div>
+            <div class="rounded-xl p-gutter-lg bg-light-surface border border-light-outline-variant/60 flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[28px] text-sea-teal" aria-hidden="true">local_shipping</span>
+              <h3 class="font-headline text-title-lg text-dark-teal" data-design-text-token="title-lg">S1 Logistik &amp; Kepelabuhanan</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Manajemen rantai pasok laut, terminal peti kemas, dan ekspor-impor.</p>
+            </div>
+            <div class="rounded-xl p-gutter-lg bg-light-surface border border-light-outline-variant/60 flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-[28px] text-sea-teal" aria-hidden="true">architecture</span>
+              <h3 class="font-headline text-title-lg text-dark-teal" data-design-text-token="title-lg">S1 Teknik Perkapalan</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Desain hidrodinamika lambung kapal dan energi terbarukan laut.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fasilitas Kampus (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-dark-teal" data-design-text-token="headline-lg">Fasilitas Kampus</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Lingkungan belajar tepi laut yang modern dan lengkap.</p>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-light-surface border border-light-outline-variant/60 shadow-sm flex flex-col">
+            <img src="images/image_7.png" alt="Kampus tepi laut Universitas Maritim Nusantara" class="w-full h-52 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-sea-teal" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-dark-teal" data-design-text-token="body-md">Full Mission Bridge &amp; Engine Simulator 360°</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-sea-teal" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-dark-teal" data-design-text-token="body-md">Kolam Latih Keselamatan Laut &amp; Dermaga Mandiri</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-sea-teal" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md text-dark-teal" data-design-text-token="body-md">Asrama Taruna Nyaman &amp; Perpustakaan Digital</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Wave Divider to Footer -->
+  <div class="w-full overflow-hidden leading-none text-dark-teal bg-light-surface-container-lowest -mb-px" aria-hidden="true">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 block">
+      <path d="M0 24C240 56 480 0 720 24C960 48 1200 8 1440 28V56H0V24Z" fill="currentColor"></path>
+    </svg>
+  </div>
+
+  <!-- Dark Teal Footer -->
+  <footer class="bg-dark-teal text-light-inverse-on-surface pt-gutter-lg pb-gutter-xl px-gutter-lg">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+      <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-coral text-on-coral flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sailing</span>
+          </span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">Universitas Maritim Nusantara</span>
+        </div>
+        <p class="font-body text-body-md text-light-inverse-on-surface/80 max-w-sm" data-design-text-token="body-md">
+          Kampus unggulan pendidikan pelayaran, teknologi perkapalan, dan logistik maritim Indonesia.
+        </p>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-md text-coral-soft" data-design-text-token="label-md">Navigasi Portal</h3>
+        <a href="../beranda/Beranda.html" class="font-body text-body-md hover:underline" data-design-text-token="body-md">Beranda</a>
+        <a href="../berita/Berita.html" class="font-body text-body-md hover:underline" data-design-text-token="body-md">Berita Kampus</a>
+        <a href="../pelatihan-bahari/PelatihanBahari.html" class="font-body text-body-md hover:underline" data-design-text-token="body-md">Pelatihan Bahari</a>
+        <a href="../jadwal-kapal-latih/JadwalKapalLatih.html" class="font-body text-body-md hover:underline" data-design-text-token="body-md">Jadwal Kapal Latih</a>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+        <h3 class="font-label text-label-md text-coral-soft" data-design-text-token="label-md">Kampus &amp; Dermaga</h3>
+        <p class="font-body text-body-md text-light-inverse-on-surface/80" data-design-text-token="body-md">Jl. Dermaga Samudra No. 18, Tanjung Priok, Jakarta Utara 14310</p>
+        <p class="font-mono text-mono-md text-light-inverse-on-surface/80" data-design-text-token="mono-md">humas@maritimnusantara.ac.id</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-gutter-xl pt-gutter-md border-t border-light-inverse-on-surface/15 flex flex-wrap items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-sm text-light-inverse-on-surface/70" data-design-text-token="body-sm">© 2026 Universitas Maritim Nusantara. Hak cipta dilindungi.</p>
+      <a href="../login-admin/LoginAdmin.html" class="font-label text-label-md text-light-inverse-on-surface/80 hover:text-coral-soft" data-design-text-token="label-md">Akses Portal Admin</a>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="59ecd22faaaa6ff0===../../images/hero_training_ship.jpg|||6249deb0d745deee===../../images/training_safety.jpg|||a002c037f46d2ecd===../../images/facility_campus.jpg">
+    (function () {
+      const slides = [
+        {
+          title: 'Menavigasi Masa Depan Maritim Indonesia',
+          desc: 'Pendidikan vokasi dan sarjana pelayaran berstandar internasional STCW, dilengkapi armada kapal latih modern dan simulator navigasi laut terkini.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBAQz56dgflqwFzM3AYbUm_ZLV7R_4iveD4ucx7dQFIxFRwO0xLcUAxGxJPynjpuldEOOYqVQT_4j6vTpYYLx4pKwqFlI8XZP6XDSwlWCsXvg-boceRKg9pATCVlAT3lesDPJ-rNYC9ljB_OXWfPURHs4SHwVeI6vOmfCrAzlRs-odXRYzkhzEEuwzIAjmXUmtEiK0U5w0E9Ws_gLwZWXMHJvx9J5ieBvo4vbdmRASOQWNnjNUXlhomkLLTIw',
+          capTitle: 'KM Latih Nusantara I',
+          capSub: 'Pelayaran Praktik Laut Taruna Angkatan 2026'
+        },
+        {
+          title: 'Pelatihan Bahari &amp; Sertifikasi STCW',
+          desc: 'Tingkatkan kompetensi keselamatan laut, navigasi radar ECDIS, dan manajemen terminal peti kemas bersama instruktur pelaut berpengalaman.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDb4sC_SQvhNY4U6b--byx7PIT07w02Pd-aeekH8IbOHIyJBBYvNLfnmsVbq7x-Hax6Anpzr_qQR7oJKIEZCUKL4Mq7sO0uzBQTQnZizb1K0EYFECCYzu3kNfpLwqQReXUCuZchb4GTP0RxF_ir_5ghPTKI7pH3R_pBE50O9oRWc55WwSuaOO6B5fiIpl-ZdmWTwPys7a394695UsY2wlr-toYSJHIdoQn3VrYnWE9qAZxI4-jlzZ5VHA',
+          capTitle: 'Pusat Diklat Bahari',
+          capSub: 'Sertifikasi Resmi Terakreditasi Nasional &amp; IMO'
+        },
+        {
+          title: 'Kampus Tepi Laut Berstandar Global',
+          desc: 'Simulator anjungan 360 derajat, kolam latih keselamatan, dan dermaga mandiri yang mendukung pembelajaran praktik sejak semester awal.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDoEPAiT0OTmMFGRPKORKwWSsj-tpyoNtECkwlOt8lc16Os5w9ZlISKsIEV6xo_m756aQbs92htwaVZ-uFxi6nBza52orU6DXDcPaOZWbshmu8-PC2LMm9zqkGkdTrzkVziBMvypsuw816sCbG7eK2PAVK7c6Q12AXm15ORQSpGp4gWgfd72eMRXksN9nOKwj7GfUdq0d9UBmuBtxM1DURwEUkuEHFXOm7w6qukUjSQ8SN4YgIDebi5JQ',
+          capTitle: 'Kampus Utama Tanjung Priok',
+          capSub: 'Terhubung Langsung ke Dermaga Latih'
+        }
+      ];
+      const dots = document.querySelectorAll('.hero-dot');
+      const titleEl = document.getElementById('hero-title');
+      const descEl = document.getElementById('hero-desc');
+      const imgEl = document.getElementById('hero-image');
+      const capTitleEl = document.getElementById('hero-caption-title');
+      const capSubEl = document.getElementById('hero-caption-sub');
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.getAttribute('data-slide'));
+          const s = slides[idx];
+          if (!s) return;
+          titleEl.innerHTML = s.title;
+          descEl.textContent = s.desc;
+          imgEl.src = s.img;
+          capTitleEl.innerHTML = s.capTitle;
+          capSubEl.innerHTML = s.capSub;
+          dots.forEach((d, i) => {
+            if (i === idx) {
+              d.classList.remove('w-2.5', 'bg-light-outline-variant');
+              d.classList.add('w-8', 'bg-coral');
+            } else {
+              d.classList.remove('w-8', 'bg-coral');
+              d.classList.add('w-2.5', 'bg-light-outline-variant');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
