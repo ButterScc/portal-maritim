@@ -47,7 +47,7 @@
         @if ($errors->any())
             <div class="rounded-md border border-light-error/20 bg-light-error-container text-light-on-error-container px-gutter-md py-3 font-body text-body-sm" role="alert">{{ $errors->first() }}</div>
         @endif
-        <form method="POST" action="{{ $f ? route('admin.facilities.update', $f) : route('admin.facilities.store') }}" class="flex flex-col gap-gutter-md">
+        <form method="POST" action="{{ $f ? route('admin.facilities.update', $f) : route('admin.facilities.store') }}" enctype="multipart/form-data" class="flex flex-col gap-gutter-md">
             @csrf
             @if($f) @method('PUT') @endif
             <x-admin.field name="name" label="Nama Fasilitas" :value="$f?->name" required />
@@ -56,7 +56,7 @@
                 <x-admin.field name="icon" label="Ikon" :value="$f?->icon" required />
                 <x-admin.field name="sort_order" label="Urutan" type="number" :value="$f?->sort_order ?? 0" required />
             </div>
-            <x-admin.field name="image" label="Gambar (path)" :value="$f?->image ?? 'images/hero-3.png'" required />
+            <x-admin.image-upload name="image" label="Gambar" :preview-url="$f?->image_url" :required="! $f" />
             <div class="pt-gutter-sm flex items-center justify-end gap-gutter-sm">
                 <button type="reset" class="px-gutter-md py-2.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-label hover:bg-sea-soft text-label-md">Atur Ulang</button>
                 <button type="submit" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-coral text-on-coral font-label shadow-sm hover:opacity-95 transition-opacity duration-state-change"><span class="text-label-lg font-label">{{ $f ? 'Simpan Perubahan' : 'Simpan Fasilitas' }}</span></button>

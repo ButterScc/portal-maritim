@@ -26,7 +26,7 @@
             <tr class="hover:bg-light-surface-container-low/60 transition-colors">
                 <td class="px-gutter-lg py-4">
                     <p class="font-title text-body-md text-dark-teal">{{ $item->title }}</p>
-                    <p class="text-body-sm text-light-on-surface-variant">{{ $item->author }} · {{ $item->slug }}</p>
+                    <p class="text-body-sm text-light-on-surface-variant">{{ $item->author }} A� {{ $item->slug }}</p>
                 </td>
                 <td class="px-gutter-lg py-4 font-mono text-mono-md tabular-nums text-light-on-surface-variant">{{ $item->published_at?->format('d M Y H:i') ?? '-' }}</td>
                 <td class="px-gutter-lg py-4">
@@ -53,13 +53,13 @@
         @if ($errors->any())
             <div class="rounded-md border border-light-error/20 bg-light-error-container text-light-on-error-container px-gutter-md py-3 font-body text-body-sm" role="alert">{{ $errors->first() }}</div>
         @endif
-        <form method="POST" action="{{ $p ? route($updateRoute, $p) : route($storeRoute) }}" class="flex flex-col gap-gutter-md">
+        <form method="POST" action="{{ $p ? route($updateRoute, $p) : route($storeRoute) }}" enctype="multipart/form-data" class="flex flex-col gap-gutter-md">
             @csrf
             @if($p) @method('PUT') @endif
             <x-admin.field name="title" label="Judul" :value="$p?->title" required />
             <x-admin.field name="slug" label="Slug" :value="$p?->slug" required hint="Kosongkan saat membuat baru untuk membuat slug otomatis." />
             <x-admin.field name="author" label="Penulis" :value="$p?->author ?? 'Humas UMN'" required />
-            <x-admin.field name="image" label="Gambar (path)" :value="$p?->image ?? 'images/news-1.png'" required />
+            <x-admin.image-upload name="image" label="Gambar" :preview-url="$p?->image_url" :required="! $p" />
             <x-admin.textarea name="excerpt" label="Ringkasan" :value="$p?->excerpt" :rows="3" required />
             <x-admin.textarea name="body_text" label="Isi (satu paragraf per baris)" :value="$bodyText" :rows="6" required hint="Setiap baris disimpan sebagai paragraf pada kolom body JSON." />
             <x-admin.field name="published_at" label="Tanggal Terbit" type="datetime-local" :value="old('published_at', $p?->published_at?->format('Y-m-d\TH:i'))" hint="Kosongkan untuk menyimpan sebagai draf." />

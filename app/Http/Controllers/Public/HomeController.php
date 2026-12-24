@@ -45,17 +45,28 @@ class HomeController extends Controller
             ->take(2)
             ->get();
 
-        $leader = Page::query()->where('key', 'sambutan-pimpinan')->firstOrFail()->content;
+        $leaderPage = Page::query()->where('key', 'sambutan-pimpinan')->firstOrFail();
+        $leader = array_merge($leaderPage->content ?? [], [
+            'photo_url' => $leaderPage->photo_url,
+        ]);
 
         $slides = HeroSlide::query()
             ->where('is_active', true)
             ->orderBy('sort_order')
             ->get()
-            ->map(fn (HeroSlide $slide) => $slide->only([
-                'eyebrow', 'title', 'description', 'image', 'image_alt',
-                'caption_title', 'caption_sub', 'primary_label', 'primary_route',
-                'secondary_label', 'secondary_route',
-            ]))
+            ->map(fn (HeroSlide $slide) => [
+                'eyebrow' => $slide->eyebrow,
+                'title' => $slide->title,
+                'description' => $slide->description,
+                'image_url' => $slide->image_url,
+                'image_alt' => $slide->image_alt,
+                'caption_title' => $slide->caption_title,
+                'caption_sub' => $slide->caption_sub,
+                'primary_label' => $slide->primary_label,
+                'primary_route' => $slide->primary_route,
+                'secondary_label' => $slide->secondary_label,
+                'secondary_route' => $slide->secondary_route,
+            ])
             ->all();
 
         $stats = [

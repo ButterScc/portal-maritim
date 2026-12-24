@@ -49,16 +49,14 @@
         @if ($errors->any())
             <div class="rounded-md border border-light-error/20 bg-light-error-container text-light-on-error-container px-gutter-md py-3 font-body text-body-sm" role="alert">{{ $errors->first() }}</div>
         @endif
-        <form method="POST" action="{{ $s ? route('admin.hero-slides.update', $s) : route('admin.hero-slides.store') }}" class="flex flex-col gap-gutter-md">
+        <form method="POST" action="{{ $s ? route('admin.hero-slides.update', $s) : route('admin.hero-slides.store') }}" enctype="multipart/form-data" class="flex flex-col gap-gutter-md">
             @csrf
             @if($s) @method('PUT') @endif
             <x-admin.field name="eyebrow" label="Eyebrow" :value="$s?->eyebrow" required />
             <x-admin.field name="title" label="Judul Slide" :value="$s?->title" required />
             <x-admin.textarea name="description" label="Deskripsi" :value="$s?->description" :rows="3" required />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <x-admin.field name="image" label="Gambar (path)" :value="$s?->image" required hint="Contoh: images/hero-1.png" />
-                <x-admin.field name="image_alt" label="Alt Gambar" :value="$s?->image_alt" required />
-            </div>
+            <x-admin.image-upload name="image" label="Gambar" :preview-url="$s?->image_url" :required="! $s" />
+            <x-admin.field name="image_alt" label="Alt Gambar" :value="$s?->image_alt" required />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <x-admin.field name="caption_title" label="Judul Keterangan" :value="$s?->caption_title" required />
                 <x-admin.field name="caption_sub" label="Sub Keterangan" :value="$s?->caption_sub" required />

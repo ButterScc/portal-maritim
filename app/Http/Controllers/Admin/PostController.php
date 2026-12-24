@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PostRequest;
 use App\Models\Post;
+use App\Support\StoredImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -45,6 +46,7 @@ class PostController extends Controller
     {
         $data = $request->validated();
         $data['tipe'] = $this->tipe($request);
+        $data['image'] = StoredImage::store($request->file('image'), 'posts');
 
         Post::query()->create($data);
 
@@ -66,7 +68,15 @@ class PostController extends Controller
         $tipe = $this->tipe($request);
         abort_unless($post->tipe === $tipe, 404);
 
-        $post->update($request->validated());
+        $data = $request->validated();
+        if ($request->hasFile('image')) {
+            StoredImage::delete($post->image);
+            $data['image'] = StoredImage::store($request->file('image'), 'posts');
+        } else {
+            unset($data['image']);
+        }
+
+        $post->update($data);
 
         return redirect()->route($tipe === 'pengumuman' ? 'admin.announcements.index' : 'admin.posts.index')
             ->with('status', ($tipe === 'pengumuman' ? 'Pengumuman' : 'Berita').' berhasil diperbarui.');
@@ -77,6 +87,7 @@ class PostController extends Controller
         $tipe = $this->tipe($request);
         abort_unless($post->tipe === $tipe, 404);
 
+        StoredImage::delete($post->image);
         $post->delete();
 
         return redirect()->route($tipe === 'pengumuman' ? 'admin.announcements.index' : 'admin.posts.index')

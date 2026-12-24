@@ -51,7 +51,7 @@
         @if ($errors->any())
             <div class="rounded-md border border-light-error/20 bg-light-error-container text-light-on-error-container px-gutter-md py-3 font-body text-body-sm" role="alert">{{ $errors->first() }}</div>
         @endif
-        <form method="POST" action="{{ $c ? route('admin.courses.update', $c) : route('admin.courses.store') }}" class="flex flex-col gap-gutter-md">
+        <form method="POST" action="{{ $c ? route('admin.courses.update', $c) : route('admin.courses.store') }}" enctype="multipart/form-data" class="flex flex-col gap-gutter-md">
             @csrf
             @if($c) @method('PUT') @endif
             <x-admin.field name="title" label="Judul Pelatihan" :value="$c?->title" required />
@@ -62,7 +62,7 @@
             </div>
             <x-admin.textarea name="description" label="Deskripsi" :value="$c?->description" :rows="4" required />
             <x-admin.textarea name="requirements" label="Persyaratan" :value="$c?->requirements" :rows="3" required />
-            <x-admin.field name="image" label="Gambar (path)" :value="$c?->image ?? 'images/course-1.png'" required />
+            <x-admin.image-upload name="image" label="Gambar" :preview-url="$c?->image_url" :required="! $c" />
             <div class="flex flex-wrap items-center gap-gutter-lg">
                 <x-admin.checkbox name="is_featured" label="Tampilkan sebagai unggulan" :checked="$c?->is_featured ?? false" />
                 <x-admin.checkbox name="is_active" label="Aktif" :checked="$c?->is_active ?? true" />

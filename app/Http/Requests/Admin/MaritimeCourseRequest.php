@@ -5,6 +5,7 @@ namespace App\Http\Requests\Admin;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 
 class MaritimeCourseRequest extends FormRequest
 {
@@ -16,6 +17,8 @@ class MaritimeCourseRequest extends FormRequest
     public function rules(): array
     {
         $courseId = $this->route('course')?->id;
+        $course = $this->route('course');
+        $imageRule = $course ? ['nullable'] : ['required'];
 
         return [
             'title' => ['required', 'string', 'max:255'],
@@ -24,7 +27,7 @@ class MaritimeCourseRequest extends FormRequest
             'description' => ['required', 'string', 'max:5000'],
             'duration_days' => ['required', 'integer', 'min:1'],
             'requirements' => ['required', 'string', 'max:3000'],
-            'image' => ['required', 'string', 'max:255'],
+            'image' => [...$imageRule, File::image()->types(['jpg', 'jpeg', 'png', 'webp'])->max(2048)],
             'is_featured' => ['boolean'],
             'is_active' => ['boolean'],
         ];
@@ -34,6 +37,10 @@ class MaritimeCourseRequest extends FormRequest
     {
         return [
             'slug.unique' => 'Slug pelatihan sudah digunakan.',
+            'image.required' => 'Gambar wajib diunggah.',
+            'image.image' => 'Berkas harus berupa gambar.',
+            'image.mimes' => 'Gambar harus berformat JPG, JPEG, PNG, atau WebP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
         ];
     }
 

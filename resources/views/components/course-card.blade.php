@@ -1,7 +1,7 @@
 @props(['course'])
 <article class="card-surface overflow-hidden flex flex-col h-full group">
     <div class="relative overflow-hidden">
-        <img src="{{ asset($course['image']) }}" alt="{{ $course['title'] }}" class="w-full h-52 object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]" loading="lazy">
+        <img src="{{ $course->image_url }}" alt="{{ $course['title'] }}" class="w-full h-52 object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]" loading="lazy">
         <span class="absolute top-4 left-4 chip bg-surface-lowest/95 text-dark-teal border border-outline-variant/60 shadow-sm">
             {{ $course['category'] }}
         </span>
@@ -30,3 +30,4 @@
         </div>
     </div>
 </article>
+

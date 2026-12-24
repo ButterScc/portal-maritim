@@ -20,13 +20,13 @@
             <h2 class="font-headline text-title-lg text-dark-teal">Sambutan Pimpinan</h2>
             <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Tampil di beranda dan halaman profil.</p>
         </div>
-        <form method="POST" action="{{ route('admin.pages.update', 'sambutan-pimpinan') }}" class="flex flex-col gap-gutter-md">
+        <form method="POST" action="{{ route('admin.pages.update', 'sambutan-pimpinan') }}" enctype="multipart/form-data" class="flex flex-col gap-gutter-md">
             @csrf @method('PUT')
             <input type="hidden" name="key" value="sambutan-pimpinan">
             <x-admin.field name="title" label="Judul Halaman" :value="old('title', $leader?->title ?? 'Sambutan Pimpinan')" required />
             <x-admin.field name="content[name]" label="Nama Pimpinan" :value="old('content.name', $leader?->content['name'] ?? '')" required />
             <x-admin.field name="content[role]" label="Jabatan" :value="old('content.role', $leader?->content['role'] ?? '')" required />
-            <x-admin.field name="content[photo]" label="Foto (path)" :value="old('content.photo', $leader?->content['photo'] ?? 'images/leader.jpg')" required />
+            <x-admin.image-upload name="content[photo]" label="Foto Pimpinan" :preview-url="$leader?->photo_url" :required="! $leader?->photo_url" />
             <x-admin.textarea name="content[quote]" label="Kutipan Sambutan" :value="old('content.quote', $leader?->content['quote'] ?? '')" :rows="4" required />
             <x-admin.textarea name="content[message]" label="Pesan Sambutan" :value="old('content.message', $leader?->content['message'] ?? '')" :rows="5" required />
             <div class="pt-gutter-sm flex justify-end">

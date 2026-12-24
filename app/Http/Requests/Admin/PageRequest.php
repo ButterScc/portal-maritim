@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Page;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 
 class PageRequest extends FormRequest
 {
@@ -15,6 +17,16 @@ class PageRequest extends FormRequest
     public function rules(): array
     {
         $key = (string) ($this->route('key') ?: $this->input('key', ''));
+
+        $photoRules = ['nullable'];
+        if ($key === 'sambutan-pimpinan') {
+            $existing = Page::query()->where('key', 'sambutan-pimpinan')->first();
+            $existingPhoto = is_array($existing?->content) ? ($existing->content['photo'] ?? null) : null;
+            $hasExistingPhoto = is_string($existingPhoto) && trim($existingPhoto) !== '';
+            $photoRules = $this->hasFile('content.photo')
+                ? ['nullable', File::image()->types(['jpg', 'jpeg', 'png', 'webp'])->max(2048)]
+                : ($hasExistingPhoto ? ['nullable'] : ['required', File::image()->types(['jpg', 'jpeg', 'png', 'webp'])->max(2048)]);
+        }
 
         return [
             'key' => ['required', Rule::in(['sambutan-pimpinan', 'profil-visi-misi'])],
@@ -31,7 +43,7 @@ class PageRequest extends FormRequest
             ] : [
                 'content.name' => ['required', 'string', 'max:255'],
                 'content.role' => ['required', 'string', 'max:255'],
-                'content.photo' => ['required', 'string', 'max:255'],
+                'content.photo' => $photoRules,
                 'content.quote' => ['required', 'string', 'max:3000'],
                 'content.message' => ['required', 'string', 'max:5000'],
             ]),
@@ -43,6 +55,10 @@ class PageRequest extends FormRequest
         return [
             'content.missions.required' => 'Misi wajib diisi minimal satu baris.',
             'content.values.required' => 'Nilai wajib diisi minimal satu baris.',
+            'content.photo.required' => 'Foto pimpinan wajib diunggah.',
+            'content.photo.image' => 'Foto harus berupa gambar.',
+            'content.photo.mimes' => 'Foto harus berformat JPG, JPEG, PNG, atau WebP.',
+            'content.photo.max' => 'Ukuran foto maksimal 2 MB.',
         ];
     }
 

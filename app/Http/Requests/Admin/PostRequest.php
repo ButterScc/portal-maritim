@@ -5,6 +5,7 @@ namespace App\Http\Requests\Admin;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 
 class PostRequest extends FormRequest
 {
@@ -16,6 +17,8 @@ class PostRequest extends FormRequest
     public function rules(): array
     {
         $postId = $this->route('post')?->id;
+        $post = $this->route('post');
+        $imageRule = $post ? ['nullable'] : ['required'];
 
         return [
             'title' => ['required', 'string', 'max:255'],
@@ -23,7 +26,7 @@ class PostRequest extends FormRequest
             'excerpt' => ['required', 'string', 'max:1000'],
             'body' => ['required', 'array', 'min:1'],
             'body.*' => ['required', 'string', 'max:10000'],
-            'image' => ['required', 'string', 'max:255'],
+            'image' => [...$imageRule, File::image()->types(['jpg', 'jpeg', 'png', 'webp'])->max(2048)],
             'author' => ['required', 'string', 'max:255'],
             'published_at' => ['nullable', 'date'],
         ];
@@ -35,6 +38,10 @@ class PostRequest extends FormRequest
             'slug.unique' => 'Slug sudah digunakan oleh berita atau pengumuman lain.',
             'slug.regex' => 'Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung.',
             'body.required' => 'Isi berita wajib diisi.',
+            'image.required' => 'Gambar wajib diunggah.',
+            'image.image' => 'Berkas harus berupa gambar.',
+            'image.mimes' => 'Gambar harus berformat JPG, JPEG, PNG, atau WebP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
         ];
     }
 

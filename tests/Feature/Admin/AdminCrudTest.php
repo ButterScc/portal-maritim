@@ -10,11 +10,27 @@ use App\Models\TrainingShip;
 use App\Models\TrainingShipSchedule;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    private function uploadedImage(string $name = 'gambar.jpg'): UploadedFile
+    {
+        // 1x1 valid JPEG bytes (no GD dependency).
+        $jpeg = base64_decode('/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQ' .
+            'EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB' .
+            'AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ' .
+            'EBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAAR' .
+            'CAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAA' .
+            'AAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAA' .
+            'AAAAAAAAAAA/9oADAMBAAIRAxEAPwCwAA//2Q==', true);
+
+        return UploadedFile::fake()->createWithContent($name, $jpeg);
+    }
 
     public function test_admin_can_access_every_sidebar_route(): void
     {
@@ -54,13 +70,14 @@ class AdminCrudTest extends TestCase
 
     public function test_post_body_is_saved_as_json_and_shown_on_public_page(): void
     {
+        Storage::fake('public');
         $editor = User::factory()->editor()->create();
 
         $this->actingAs($editor)->post(route('admin.posts.store'), [
             'title' => 'Pelayaran Perdana Taruna',
             'excerpt' => 'Ringkasan pelayaran perdana.',
             'body_text' => "Paragraf pertama.\n\nParagraf kedua.",
-            'image' => 'images/news-1.png',
+            'image' => $this->uploadedImage('berita.jpg'),
             'author' => 'Humas UMN',
             'published_at' => now()->subDay()->format('Y-m-d\TH:i'),
         ])->assertRedirect(route('admin.posts.index'));
@@ -171,12 +188,13 @@ class AdminCrudTest extends TestCase
 
     public function test_other_admin_modules_can_create_and_update_records(): void
     {
+        Storage::fake('public');
         $admin = User::factory()->admin()->create();
         $this->actingAs($admin);
 
         $this->post(route('admin.hero-slides.store'), [
             'eyebrow' => 'Penerimaan', 'title' => 'Hero Uji', 'description' => 'Deskripsi hero',
-            'image' => 'images/hero-1.png', 'image_alt' => 'Alt',
+            'image' => $this->uploadedImage('hero.jpg'), 'image_alt' => 'Alt',
             'caption_title' => 'Caption', 'caption_sub' => 'Sub',
             'primary_label' => 'Daftar', 'primary_route' => 'home',
             'secondary_label' => 'Profil', 'secondary_route' => 'profile',
@@ -201,7 +219,7 @@ class AdminCrudTest extends TestCase
 
         $this->post(route('admin.facilities.store'), [
             'name' => 'Simulator', 'description' => 'Deskripsi',
-            'icon' => 'bridge', 'image' => 'images/hero-3.png', 'sort_order' => 1,
+            'icon' => 'bridge', 'image' => $this->uploadedImage('fasilitas.jpg'), 'sort_order' => 1,
         ])->assertRedirect(route('admin.facilities.index'));
 
         $this->post(route('admin.users.store'), [

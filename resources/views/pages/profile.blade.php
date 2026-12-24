@@ -32,7 +32,7 @@
 
                 <div class="lg:col-span-5 space-y-6">
                     <div class="card-surface overflow-hidden">
-                        <img src="{{ asset($leader['photo']) }}" alt="Foto {{ $leader['name'] }}" class="w-full h-72 object-cover">
+                        <img src="{{ $leader['photo_url'] ?? '' }}" alt="Foto {{ $leader['name'] }}" class="w-full h-72 object-cover">
                         <div class="p-6">
                             <p class="text-xs font-semibold tracking-wide uppercase text-sea-teal mb-2">Pimpinan</p>
                             <p class="font-bold text-dark-teal">{{ $leader['name'] }}</p>
@@ -56,3 +56,4 @@
         </div>
     </section>
 </x-layouts.app>
+

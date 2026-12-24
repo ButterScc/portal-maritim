@@ -10,7 +10,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <article class="lg:col-span-8 card-surface overflow-hidden">
-                    <img src="{{ asset($post['image']) }}" alt="{{ $post['title'] }}" class="w-full h-[280px] sm:h-[420px] object-cover">
+                    <img src="{{ $post->image_url }}" alt="{{ $post['title'] }}" class="w-full h-[280px] sm:h-[420px] object-cover">
                     <div class="p-6 sm:p-8">
                         <div class="flex flex-wrap items-center gap-3 mb-4">
                             <span class="chip {{ $post['category'] === 'Pengumuman' ? 'bg-coral-soft text-on-coral-soft' : 'bg-sea-soft text-on-sea-soft' }}">{{ $post['category'] }}</span>
@@ -32,7 +32,7 @@
                         <div class="space-y-5">
                             @foreach($related as $item)
                                 <a href="{{ route('posts.show', $item['slug']) }}" class="flex gap-4 group">
-                                    <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}" class="w-20 h-20 rounded-xl object-cover shrink-0" loading="lazy">
+                                    <img src="{{ $item->image_url }}" alt="{{ $item['title'] }}" class="w-20 h-20 rounded-xl object-cover shrink-0" loading="lazy">
                                     <div class="min-w-0">
                                         <p class="text-xs text-outline tabular-nums mb-1">{{ $item['date'] }}</p>
                                         <p class="text-sm font-semibold text-dark-teal group-hover:text-sea-teal transition-colors leading-snug">{{ $item['title'] }}</p>
@@ -46,3 +46,4 @@
         </div>
     </section>
 </x-layouts.app>
+

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\HeroSlideRequest;
 use App\Models\HeroSlide;
+use App\Support\StoredImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -42,7 +43,10 @@ class HeroSlideController extends Controller
 
     public function store(HeroSlideRequest $request): RedirectResponse
     {
-        HeroSlide::query()->create($request->validated());
+        $data = $request->validated();
+        $data['image'] = StoredImage::store($request->file('image'), 'hero-slides');
+
+        HeroSlide::query()->create($data);
 
         return redirect()->route('admin.hero-slides.index')->with('status', 'Slide hero berhasil ditambahkan.');
     }
@@ -54,13 +58,23 @@ class HeroSlideController extends Controller
 
     public function update(HeroSlideRequest $request, HeroSlide $hero_slide): RedirectResponse
     {
-        $hero_slide->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('image')) {
+            StoredImage::delete($hero_slide->image);
+            $data['image'] = StoredImage::store($request->file('image'), 'hero-slides');
+        } else {
+            unset($data['image']);
+        }
+
+        $hero_slide->update($data);
 
         return redirect()->route('admin.hero-slides.index')->with('status', 'Slide hero berhasil diperbarui.');
     }
 
     public function destroy(HeroSlide $hero_slide): RedirectResponse
     {
+        StoredImage::delete($hero_slide->image);
         $hero_slide->delete();
 
         return redirect()->route('admin.hero-slides.index')->with('status', 'Slide hero berhasil dihapus.');

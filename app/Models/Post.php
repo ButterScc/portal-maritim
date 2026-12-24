@@ -2,15 +2,20 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImageUrl;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
+    use HasImageUrl;
+
     protected $fillable = [
         'title', 'slug', 'tipe', 'excerpt', 'body', 'image', 'author', 'published_at',
     ];
+
+    protected $appends = ['image_url'];
 
     protected function casts(): array
     {

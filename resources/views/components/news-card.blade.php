@@ -1,7 +1,7 @@
 @props(['post'])
 <article class="card-surface overflow-hidden flex flex-col h-full group">
     <a href="{{ route('posts.show', $post['slug']) }}" class="block overflow-hidden">
-        <img src="{{ asset($post['image']) }}" alt="{{ $post['title'] }}" class="w-full h-52 object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]" loading="lazy">
+        <img src="{{ $post->image_url }}" alt="{{ $post['title'] }}" class="w-full h-52 object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]" loading="lazy">
     </a>
     <div class="p-5 flex flex-col gap-3 flex-1">
         <div class="flex items-center gap-2 flex-wrap">
@@ -20,3 +20,4 @@
         </div>
     </div>
 </article>
+

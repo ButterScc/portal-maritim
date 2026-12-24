@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 
 class HeroSlideRequest extends FormRequest
 {
@@ -14,11 +15,14 @@ class HeroSlideRequest extends FormRequest
 
     public function rules(): array
     {
+        $slide = $this->route('hero_slide');
+        $imageRule = $slide ? ['nullable'] : ['required'];
+
         return [
             'eyebrow' => ['required', 'string', 'max:255'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:2000'],
-            'image' => ['required', 'string', 'max:255'],
+            'image' => [...$imageRule, File::image()->types(['jpg', 'jpeg', 'png', 'webp'])->max(2048)],
             'image_alt' => ['required', 'string', 'max:255'],
             'caption_title' => ['required', 'string', 'max:255'],
             'caption_sub' => ['required', 'string', 'max:255'],
@@ -28,6 +32,16 @@ class HeroSlideRequest extends FormRequest
             'secondary_route' => ['required', Rule::in($this->publicRoutes())],
             'sort_order' => ['required', 'integer', 'min:0'],
             'is_active' => ['boolean'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'image.required' => 'Gambar wajib diunggah.',
+            'image.image' => 'Berkas harus berupa gambar.',
+            'image.mimes' => 'Gambar harus berformat JPG, JPEG, PNG, atau WebP.',
+            'image.max' => 'Ukuran gambar maksimal 2 MB.',
         ];
     }
 

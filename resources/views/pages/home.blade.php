@@ -2,7 +2,6 @@
     {{-- HERO --}}
     @php
         $sliderSlides = collect($slides)->map(fn ($s) => array_merge($s, [
-            'image_url' => asset($s['image']),
             'primary_route_url' => route($s['primary_route']),
             'secondary_route_url' => route($s['secondary_route']),
         ]))->values()->all();
@@ -57,7 +56,7 @@
                 <div class="lg:col-span-6">
                     <div class="relative bg-surface-lowest p-3 rounded-[28px] shadow-lg border border-outline-variant/60">
                         <div class="relative overflow-hidden rounded-2xl">
-                            <img :src="slides[current]?.image_url" src="{{ asset($slides[0]['image']) }}" :alt="slides[current]?.image_alt" alt="{{ $slides[0]['image_alt'] }}" class="w-full h-[320px] sm:h-[420px] object-cover">
+                            <img :src="slides[current]?.image_url" src="{{ $slides[0]['image_url'] ?? '' }}" :alt="slides[current]?.image_alt" alt="{{ $slides[0]['image_alt'] ?? '' }}" class="w-full h-[320px] sm:h-[420px] object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-teal/25 via-transparent to-transparent pointer-events-none"></div>
                         </div>
 
@@ -103,13 +102,13 @@
                 <div class="relative">
                     <div class="absolute -top-4 -left-4 w-28 h-28 bg-coral/15 rounded-3xl" aria-hidden="true"></div>
                     <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-sea-teal/10 rounded-full" aria-hidden="true"></div>
-                    <img src="{{ asset($leader['photo']) }}" alt="Foto {{ $leader['name'] }}" class="relative w-full h-[420px] object-cover rounded-[28px] shadow-lg border border-outline-variant/50">
+                    <img src="{{ $leader['photo_url'] ?? '' }}" alt="Foto {{ $leader['name'] }}" class="relative w-full h-[420px] object-cover rounded-[28px] shadow-lg border border-outline-variant/50">
                 </div>
             </div>
             <div class="lg:col-span-7 flex flex-col gap-5">
                 <x-section-heading eyebrow="Sambutan Pimpinan" title="Mengarungi Masa Depan Maritim Indonesia" description="Pesan dari pimpinan Universitas Maritim Nusantara untuk calon taruna, mahasiswa, dan mitra." />
                 <blockquote class="text-lg leading-relaxed text-on-surface-variant border-l-4 border-coral pl-5 italic">
-                    “{{ $leader['quote'] }}”
+                    â€œ{{ $leader['quote'] }}â€
                 </blockquote>
                 <p class="text-base leading-relaxed text-on-surface-variant">{{ $leader['message'] }}</p>
                 <div>
@@ -223,7 +222,7 @@
                                     </td>
                                     <td class="px-5 py-4">
                                         <p class="text-sm text-dark-teal font-medium">{{ $schedule['course_title'] }}</p>
-                                        <p class="text-xs text-on-surface-variant mt-0.5">{{ $schedule['departure_port'] }} → {{ $schedule['destination'] }}</p>
+                                        <p class="text-xs text-on-surface-variant mt-0.5">{{ $schedule['departure_port'] }} â†’ {{ $schedule['destination'] }}</p>
                                     </td>
                                     <td class="px-5 py-4 text-sm text-on-surface-variant tabular-nums whitespace-nowrap">{{ $schedule['departure_date_label'] }}</td>
                                     <td class="px-5 py-4 text-sm text-on-surface-variant tabular-nums whitespace-nowrap">{{ $schedule['return_date_label'] }}</td>
@@ -237,7 +236,7 @@
                                                 Lacak kapal
                                             </a>
                                         @else
-                                            <span class="text-sm text-outline">—</span>
+                                            <span class="text-sm text-outline">â€”</span>
                                         @endif
                                     </td>
                                 </tr>
@@ -272,3 +271,4 @@
         </div>
     </section>
 </x-layouts.app>
+
