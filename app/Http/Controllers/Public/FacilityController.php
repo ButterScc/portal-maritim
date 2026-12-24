@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Support\PublicData;
+use App\Models\Facility;
 use Illuminate\View\View;
 
 class FacilityController extends Controller
@@ -12,7 +12,7 @@ class FacilityController extends Controller
     {
         return view('pages.facilities', [
             'title' => 'Fasilitas',
-            'facilities' => PublicData::facilities(),
+            'facilities' => Facility::query()->orderBy('sort_order')->get(),
         ]);
     }
 }

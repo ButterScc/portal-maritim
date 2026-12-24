@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Support\PublicData;
+use App\Models\TrainingShip;
+use App\Models\TrainingShipSchedule;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -12,19 +13,23 @@ class TrainingScheduleController extends Controller
     public function index(Request $request): View
     {
         $status = $request->query('status');
-        $ship = $request->query('kapal');
+        $shipSlug = $request->query('kapal');
 
-        $schedules = collect(PublicData::schedules())
-            ->when($status, fn ($c) => $c->where('status', $status))
-            ->when($ship, fn ($c) => $c->where('ship_slug', $ship))
-            ->sortBy([
-                ['departure_date', 'asc'],
-            ])
-            ->values();
+        $schedules = TrainingShipSchedule::query()
+            ->with(['trainingShip', 'maritimeCourse'])
+            ->when(is_string($status) && $status !== '', fn ($query) => $query->where('status', $status))
+            ->when(is_string($shipSlug) && $shipSlug !== '', function ($query) use ($shipSlug) {
+                $query->whereHas('trainingShip', fn ($shipQuery) => $shipQuery->where('slug', $shipSlug));
+            })
+            ->orderBy('departure_date')
+            ->paginate(8)
+            ->withQueryString();
 
-        $ships = collect(PublicData::ships())
-            ->map(fn ($s) => ['slug' => $s['slug'], 'name' => $s['name']])
-            ->values()
+        $ships = TrainingShip::query()
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->get(['slug', 'name'])
+            ->map(fn (TrainingShip $ship) => ['slug' => $ship->slug, 'name' => $ship->name])
             ->all();
 
         $statuses = [
@@ -36,11 +41,11 @@ class TrainingScheduleController extends Controller
 
         return view('schedules.index', [
             'title' => 'Jadwal Kapal Latih',
-            'schedules' => PublicData::paginate($schedules, 8),
+            'schedules' => $schedules,
             'ships' => $ships,
             'statuses' => $statuses,
             'activeStatus' => $status,
-            'activeShip' => $ship,
+            'activeShip' => $shipSlug,
         ]);
     }
 }

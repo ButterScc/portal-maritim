@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Support\PublicData;
+use App\Models\StudyProgram;
 use Illuminate\View\View;
 
 class StudyProgramController extends Controller
@@ -12,7 +12,7 @@ class StudyProgramController extends Controller
     {
         return view('pages.study-programs', [
             'title' => 'Program Studi',
-            'programs' => PublicData::studyPrograms(),
+            'programs' => StudyProgram::query()->orderBy('sort_order')->get(),
         ]);
     }
 }

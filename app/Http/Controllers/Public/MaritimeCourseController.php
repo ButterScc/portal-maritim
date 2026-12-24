@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Support\PublicData;
+use App\Models\MaritimeCourse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -14,29 +14,32 @@ class MaritimeCourseController extends Controller
         $search = trim((string) $request->query('q', ''));
         $category = $request->query('kategori');
 
-        $courses = collect(PublicData::courses())
-            ->where('active', true)
-            ->when($category, fn ($c) => $c->where('category', $category))
-            ->when($search !== '', function ($c) use ($search) {
-                $q = mb_strtolower($search);
-                return $c->filter(fn ($item) =>
-                    str_contains(mb_strtolower($item['title']), $q)
-                    || str_contains(mb_strtolower($item['description']), $q)
-                    || str_contains(mb_strtolower($item['category']), $q)
-                );
+        $courses = MaritimeCourse::query()
+            ->active()
+            ->when(is_string($category) && $category !== '', fn ($query) => $query->where('category', $category))
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($inner) use ($search) {
+                    $like = '%'.$search.'%';
+                    $inner->where('title', 'like', $like)
+                        ->orWhere('description', 'like', $like)
+                        ->orWhere('category', 'like', $like);
+                });
             })
-            ->values();
+            ->orderBy('title')
+            ->paginate(6)
+            ->withQueryString();
 
-        $categories = collect(PublicData::courses())
-            ->where('active', true)
+        $categories = MaritimeCourse::query()
+            ->active()
+            ->select('category')
+            ->distinct()
+            ->orderBy('category')
             ->pluck('category')
-            ->unique()
-            ->values()
             ->all();
 
         return view('courses.index', [
             'title' => 'Pelatihan Bahari',
-            'courses' => PublicData::paginate($courses, 6),
+            'courses' => $courses,
             'categories' => $categories,
             'activeCategory' => $category,
             'search' => $search,
@@ -45,14 +48,20 @@ class MaritimeCourseController extends Controller
 
     public function show(string $slug): View
     {
-        $courses = collect(PublicData::courses())->where('active', true);
-        $course = $courses->firstWhere('slug', $slug);
-        abort_if(! $course, 404);
+        $course = MaritimeCourse::query()
+            ->active()
+            ->where('slug', $slug)
+            ->firstOrFail();
 
-        $related = $courses->where('slug', '!=', $slug)->take(3)->values()->all();
+        $related = MaritimeCourse::query()
+            ->active()
+            ->where('slug', '!=', $slug)
+            ->orderBy('title')
+            ->take(3)
+            ->get();
 
         return view('courses.show', [
-            'title' => $course['title'],
+            'title' => $course->title,
             'course' => $course,
             'related' => $related,
         ]);
