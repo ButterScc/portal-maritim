@@ -27,5 +27,15 @@ class AppServiceProvider extends ServiceProvider
 
             return Limit::perMinute(5)->by(strtolower($email).'|'.$request->ip());
         });
+
+        RateLimiter::for('ship-position', function (Request $request) {
+            $ship = (string) $request->route('kapal', '');
+
+            return Limit::perMinute(30)->by('positions|'.$request->ip().'|'.$ship);
+        });
+
+        RateLimiter::for('ship-positions-read', function (Request $request) {
+            return Limit::perMinute(60)->by('positions-read|'.$request->ip());
+        });
     }
 }

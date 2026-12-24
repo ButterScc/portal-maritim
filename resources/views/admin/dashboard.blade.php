@@ -90,7 +90,7 @@
                         <div>
                             <p class="font-title text-title-md text-dark-teal">{{ $schedule->trainingShip?->name ?? 'Kapal' }}</p>
                             <p class="font-body text-body-sm text-light-on-surface-variant">
-                                {{ $schedule->departure_port }} → {{ $schedule->destination_port }} · {{ $schedule->maritimeCourse?->title ?? '-' }}
+                                {{ $schedule->departure_port }} → {{ $schedule->destination }} · {{ $schedule->maritimeCourse?->title ?? '-' }}
                             </p>
                         </div>
                         <div class="text-right">
@@ -112,11 +112,12 @@
             <div class="flex flex-col gap-gutter-md">
                 @forelse ($latestPosts as $post)
                     <div class="flex items-start gap-gutter-sm">
-                        <span class="mt-1 w-2 h-2 rounded-full {{ $post->is_published ? 'bg-success' : 'bg-warning' }} shrink-0"></span>
+                        @php $isPublished = $post->published_at !== null && $post->published_at->lessThanOrEqualTo(now()); @endphp
+                        <span class="mt-1 w-2 h-2 rounded-full {{ $isPublished ? 'bg-success' : 'bg-warning' }} shrink-0"></span>
                         <div>
                             <p class="font-title text-body-md text-dark-teal">{{ $post->title }}</p>
                             <p class="font-body text-body-sm text-light-on-surface-variant">
-                                {{ $post->is_published ? 'Terbit' : 'Draf' }} · {{ $post->published_at?->format('d M Y') ?? '-' }}
+                                {{ $isPublished ? 'Terbit' : 'Draf' }} · {{ $post->published_at?->format('d M Y') ?? '-' }}
                             </p>
                         </div>
                     </div>
