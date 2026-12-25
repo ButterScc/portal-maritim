@@ -99,4 +99,54 @@ class PublicContentTest extends TestCase
             ->assertSee('Pembaruan otomatis tiap 10 detik')
             ->assertDontSee('Data contoh posisi kapal');
     }
+
+    public function test_course_search_is_case_insensitive_and_keeps_category_filter(): void
+    {
+        MaritimeCourse::query()->create([
+            'title' => 'Basic Safety Training', 'slug' => 'basic-safety-training',
+            'category' => 'Keselamatan', 'description' => 'Pelatihan dasar keselamatan.',
+            'duration_days' => 5, 'requirements' => 'Sehat', 'image' => 'images/course-1.png',
+            'is_featured' => false, 'is_active' => true,
+        ]);
+        MaritimeCourse::query()->create([
+            'title' => 'Navigasi Radar', 'slug' => 'navigasi-radar',
+            'category' => 'Navigasi', 'description' => 'Pelatihan radar.',
+            'duration_days' => 3, 'requirements' => 'Sehat', 'image' => 'images/course-2.png',
+            'is_featured' => false, 'is_active' => true,
+        ]);
+
+        $this->get(route('courses.index', ['q' => 'safety']))
+            ->assertOk()
+            ->assertSee('Basic Safety Training')
+            ->assertDontSee('Navigasi Radar');
+
+        $this->get(route('courses.index', ['q' => 'RADAR', 'kategori' => 'Navigasi']))
+            ->assertOk()
+            ->assertSee('Navigasi Radar')
+            ->assertDontSee('Basic Safety Training');
+    }
+
+    public function test_post_search_is_case_insensitive_and_keeps_category_filter(): void
+    {
+        Post::query()->create([
+            'title' => 'Pengumuman Beasiswa Laut', 'slug' => 'pengumuman-beasiswa-laut', 'tipe' => 'pengumuman',
+            'excerpt' => 'Info beasiswa', 'body' => ['Isi'], 'image' => 'images/news-1.png',
+            'author' => 'Humas', 'published_at' => now()->subDay(),
+        ]);
+        Post::query()->create([
+            'title' => 'Berita Kunjungan Industri', 'slug' => 'berita-kunjungan-industri', 'tipe' => 'berita',
+            'excerpt' => 'Kunjungan ke pelabuhan', 'body' => ['Isi'], 'image' => 'images/news-2.png',
+            'author' => 'Humas', 'published_at' => now()->subDay(),
+        ]);
+
+        $this->get(route('posts.index', ['q' => 'beasiswa']))
+            ->assertOk()
+            ->assertSee('Pengumuman Beasiswa Laut')
+            ->assertDontSee('Berita Kunjungan Industri');
+
+        $this->get(route('posts.index', ['q' => 'KUNJUNGAN', 'kategori' => 'Berita']))
+            ->assertOk()
+            ->assertSee('Berita Kunjungan Industri')
+            ->assertDontSee('Pengumuman Beasiswa Laut');
+    }
 }

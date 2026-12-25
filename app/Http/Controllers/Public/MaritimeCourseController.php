@@ -18,11 +18,12 @@ class MaritimeCourseController extends Controller
             ->active()
             ->when(is_string($category) && $category !== '', fn ($query) => $query->where('category', $category))
             ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($inner) use ($search) {
-                    $like = '%'.$search.'%';
-                    $inner->where('title', 'like', $like)
-                        ->orWhere('description', 'like', $like)
-                        ->orWhere('category', 'like', $like);
+                $like = '%'.$search.'%';
+
+                $query->where(function ($inner) use ($like) {
+                    $inner->whereLike('title', $like, caseSensitive: false)
+                        ->orWhereLike('description', $like, caseSensitive: false)
+                        ->orWhereLike('category', $like, caseSensitive: false);
                 });
             })
             ->orderBy('title')

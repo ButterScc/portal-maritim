@@ -11,6 +11,7 @@ class PostController extends Controller
 {
     public function index(Request $request): View
     {
+        $search = trim((string) $request->query('q', ''));
         $category = $request->query('kategori');
         $type = match ($category) {
             'Pengumuman' => 'pengumuman',
@@ -21,6 +22,14 @@ class PostController extends Controller
         $posts = Post::query()
             ->published()
             ->when($type, fn ($query) => $query->where('tipe', $type))
+            ->when($search !== '', function ($query) use ($search) {
+                $like = '%'.$search.'%';
+
+                $query->where(function ($inner) use ($like) {
+                    $inner->whereLike('title', $like, caseSensitive: false)
+                        ->orWhereLike('excerpt', $like, caseSensitive: false);
+                });
+            })
             ->orderByDesc('published_at')
             ->paginate(6)
             ->withQueryString();
