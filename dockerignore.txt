@@ -1,0 +1,8 @@
+.git
+.env
+.env.*
+node_modules
+vendor
+public/hot
+public/storage
+tes-s3.php
